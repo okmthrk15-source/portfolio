@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haruki Okamoto</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #070708;
+  --fg: #e8e4dc;
+  --accent: #c8f060;
+  --muted: rgba(232,228,220,0.3);
+  --line: rgba(232,228,220,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.6;
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  background: rgba(7,7,8,0.7);
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 36px;
+}
+
+nav a {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover { color: var(--fg); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200,240,96,0.04) 0%, transparent 70%);
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(64px, 10vw, 140px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 80px;
+  right: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* WORK */
+.work {
+  padding: 120px 48px;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.3;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(200,240,96,0.03);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.work-item:hover::before {
+  transform: translateX(0);
+}
+
+.work-item:hover .work-title {
+  color: var(--accent);
+  transform: translateX(8px);
+}
+
+.work-item:hover .work-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.work-num {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.work-info { }
+
+.work-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.work-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.work-arrow {
+  font-size: 20px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s;
+}
+
+/* ABOUT */
+.about {
+  padding: 120px 48px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.about-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about-text {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.about-text p + p { margin-top: 20px; }
+
+/* FOOTER */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+}
+
+.footer-copy {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7,7,8,0.95);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-close {
+  position: fixed;
+  top: 32px;
+  right: 48px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.2s;
+  z-index: 201;
+}
+
+.modal-close:hover { color: var(--fg); }
+
+.modal-frame {
+  width: 90vw;
+  height: 85vh;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header { padding: 20px 24px; }
+  nav { display: none; }
+  .hero { padding: 0 24px 60px; }
+  .work { padding: 80px 24px; }
+  .work-item { grid-template-columns: 40px 1fr; gap: 20px; }
+  .work-arrow { display: none; }
+  .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+  footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
+  .hero-scroll { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">H.O.</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Portfolio — 2026</p>
+  <h1 class="hero-title">Haruki<br><em>Okamoto</em></h1>
+  <p class="hero-desc">Exploring the intersection of mathematics, code, and visual form.</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <p class="section-label">Selected Work</p>
+  <div class="work-grid">
+    <div class="work-item" onclick="openDemo()">
+      <span class="work-num">01</span>
+      <div class="work-info">
+        <h2 class="work-title">Lorenz Attractor</h2>
+        <div class="work-tags">
+          <span class="tag">Three.js</span>
+          <span class="tag">Mathematics</span>
+          <span class="tag">3D</span>
+          <span class="tag">Interactive</span>
+        </div>
+      </div>
+      <span class="work-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="about-title">Making<br>things<br><em>move.</em></h2>
+  <div class="about-text">
+    <p>I build interactive experiences that sit at the edge of art and engineering.</p>
+    <p>Interested in dynamical systems, generative graphics, and the beauty of mathematical structures rendered in real time.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Haruki Okamoto</span>
+  <span class="footer-copy">© 2026</span>
+</footer>
+
+<!-- Demo Modal -->
+<div class="modal-overlay" id="modal">
+  <button class="modal-close" onclick="closeDemo()">✕ close</button>
+  <iframe class="modal-frame" id="demoFrame" src="" frameborder="0"></iframe>
+</div>
+
+<script>
+function openDemo() {
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('demoFrame').src = 'lorenz3d_v2.html';
+}
+function closeDemo() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('demoFrame').src = '';
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeDemo();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+</script>
+
+</body>
+</html>
